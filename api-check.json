@@ -1,0 +1,36 @@
+﻿[
+    {
+        "id":  1,
+        "regionCode":  "4113100000",
+        "regionName":  "ê²½ê¸°ë ì±ë¨ì ìì êµ¬",
+        "forecastSummary":  "ì¤ë ì¤í ê°ìíë¥  70% Â· ë¹ ìë³´",
+        "forecastDetail":  "ì¤í ìê°ë ëë¤ìë³´ ê¸°ì¤ ê°ì ê°ë¥ì± ìë´",
+        "issuedAtUtc":  "2026-12-15T21:00:00Z",
+        "verificationStatus":  "COLLECTING",
+        "summary":  {
+                        "total":  2,
+                        "matched":  0,
+                        "mismatched":  1,
+                        "partial":  1,
+                        "matchRatePct":  0,
+                        "mismatchRatePct":  50
+                    }
+    },
+    {
+        "id":  2,
+        "regionCode":  "1168000000",
+        "regionName":  "ìì¸í¹ë³ì ê°ë¨êµ¬",
+        "forecastSummary":  "ì¤ë ë® ê¸°ì¨ 6Â°C Â· ì´ì ë³´ë¤ ìì ìë³´",
+        "forecastDetail":  "ë¶ìí ì ì\u0085ì ë°ë¥¸ ì²´ê°ì¨ë íë½ ìë³´",
+        "issuedAtUtc":  "2026-12-15T20:00:00Z",
+        "verificationStatus":  "COLLECTING",
+        "summary":  {
+                        "total":  0,
+                        "matched":  0,
+                        "mismatched":  0,
+                        "partial":  0,
+                        "matchRatePct":  0,
+                        "mismatchRatePct":  0
+                    }
+    }
+]

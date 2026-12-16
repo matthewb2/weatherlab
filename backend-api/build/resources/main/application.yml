@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: weatherlab-backend-api
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/weatherlab}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  jackson:
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+
+  mail:
+    host: ${SMTP_HOST:smtp.gmail.com}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASS:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  task:
+    scheduling:
+      pool:
+        size: 2
+
+weatherlab:
+  kma:
+    base-url: https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst
+    service-key: ${KMA_SERVICE_KEY:}
+    enabled: ${KMA_INGEST_ENABLED:true}
+    cron: "0 15 * * * *"
+    targets:
+      - regionCode: "4113100000"
+        regionName: "경기도 성남시 수정구"
+        nx: 62
+        ny: 123
+      - regionCode: "1168000000"
+        regionName: "서울특별시 강남구"
+        nx: 61
+        ny: 126
+
+server:
+  port: 8080
