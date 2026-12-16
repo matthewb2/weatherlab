@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    
+    <clipPath id="circle-clip">
+      <circle cx="256" cy="256" r="248" />
+    </clipPath>
+
+    
+    <linearGradient id="long-shadow" x1="180" y1="150" x2="430" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#003d66" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#003d66" stop-opacity="0.15" />
+    </linearGradient>
+
+    
+    <path id="back-cloud" d="
+      M 122 380
+      C 88 380, 64 352, 64 318
+      C 64 287, 86 261, 116 257
+      C 118 205, 160 164, 212 164
+      C 226 164, 239 167, 251 172
+      C 269 144, 300 126, 336 126
+      C 392 126, 438 172, 438 228
+      C 438 232, 437.8 236, 437.3 240
+      C 453 252, 463 271, 463 292
+      C 463 340, 424 380, 376 380
+      Z" />
+
+    
+    <path id="front-cloud" d="
+      M 216 380
+      C 192 380, 174 361, 174 337
+      C 174 315, 190 297, 211 294
+      C 214 264, 239 240, 270 240
+      C 280 240, 290 242, 298 247
+      C 311 226, 334 212, 361 212
+      C 402 212, 436 245, 436 286
+      C 452 296, 463 314, 463 334
+      C 463 360, 442 380, 416 380
+      Z" />
+  </defs>
+
+  
+  <circle cx="256" cy="256" r="248" fill="#066ca8" />
+
+  
+  <g clip-path="url(#circle-clip)">
+    
+    
+    <path d="
+      M 118 245
+      L 270 100
+      L 415 160
+      L 520 265
+      L 520 520
+      L 250 520
+      L 82 362
+      Z" fill="url(#long-shadow)" />
+
+    
+    <g transform="translate(186, 178)">
+      <circle cx="0" cy="0" r="96" fill="#ffc200" />
+      <circle cx="0" cy="0" r="66" fill="#f7e633" />
+      <circle cx="0" cy="0" r="36" fill="#f6ece0" />
+    </g>
+
+    
+    
+    <use href="#back-cloud" fill="#b8e4fc" transform="translate(0, -10)" />
+    
+    <use href="#back-cloud" fill="#7ac5f0" />
+
+    
+    
+    <use href="#front-cloud" fill="#b8e4fc" transform="translate(-3, -8)" />
+    
+    <use href="#front-cloud" fill="#7ac5f0" />
+
+  </g>
+</svg>
