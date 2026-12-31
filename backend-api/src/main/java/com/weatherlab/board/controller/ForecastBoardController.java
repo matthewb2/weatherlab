@@ -4,8 +4,10 @@ import com.weatherlab.board.dto.FeedbackDtos.CreateFeedbackRequest;
 import com.weatherlab.board.dto.FeedbackDtos.FeedbackResponse;
 import com.weatherlab.board.dto.ForecastDtos.CreateForecastRequest;
 import com.weatherlab.board.dto.ForecastDtos.ForecastResponse;
+import com.weatherlab.board.kma.KmaForecastIngestionService;
 import com.weatherlab.board.service.ForecastBoardService;
 import jakarta.validation.Valid;
+import java.time.Instant;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -15,9 +17,27 @@ import org.springframework.web.bind.annotation.*;
 public class ForecastBoardController {
 
     private final ForecastBoardService boardService;
+    private final KmaForecastIngestionService kmaForecastIngestionService;
 
-    public ForecastBoardController(ForecastBoardService boardService) {
+    public ForecastBoardController(ForecastBoardService boardService, KmaForecastIngestionService kmaForecastIngestionService) {
         this.boardService = boardService;
+        this.kmaForecastIngestionService = kmaForecastIngestionService;
+    }
+
+    @PostMapping("/forecasts/sync-kma")
+    public List<ForecastResponse> syncKmaForecasts() {
+        kmaForecastIngestionService.ingestLatestForAllTargets(Instant.now());
+        return boardService.getForecasts(null);
+    }
+
+    @GetMapping("/forecasts/kma-preview")
+    public List<com.weatherlab.board.kma.KmaForecastIngestionService.ForecastPreview> previewKmaForecasts() {
+        return kmaForecastIngestionService.previewLatestForAllTargets(Instant.now());
+    }
+
+    @GetMapping("/forecasts/kma-hourly")
+    public List<com.weatherlab.board.kma.KmaForecastIngestionService.HourlyForecastResponse> hourlyKmaForecasts() {
+        return kmaForecastIngestionService.hourlyLatestForAllTargets(Instant.now());
     }
 
     @GetMapping("/forecasts")

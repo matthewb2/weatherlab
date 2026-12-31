@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { LogIn, LogOut } from "lucide-react";
 import { clearAuth } from "@/lib/auth";
 import LocationPicker from "./LocationPicker";
 
@@ -49,7 +50,7 @@ export default function Header() {
 
   return (
     <header className="border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-3 px-4">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4">
         <Link href="/" className="flex min-w-0 items-center gap-3">
           <Image
             src="/logo.svg"
@@ -81,16 +82,18 @@ export default function Header() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:px-4"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:px-4"
               >
+                <LogOut className="h-4 w-4" />
                 로그아웃
               </button>
             </>
           ) : (
             <Link
               href="/login"
-              className="inline-flex items-center rounded-lg bg-sky-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-sky-700 sm:px-4"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-sky-700 sm:px-4"
             >
+              <LogIn className="h-4 w-4" />
               로그인
             </Link>
           )}

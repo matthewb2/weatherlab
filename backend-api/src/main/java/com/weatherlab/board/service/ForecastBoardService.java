@@ -62,14 +62,25 @@ public class ForecastBoardService {
 
     @Transactional
     public ForecastResponse createForecast(CreateForecastRequest req) {
+        Instant issuedAtUtc = req.issuedAtUtc() != null ? req.issuedAtUtc() : Instant.now();
+        String regionCode = req.regionCode().trim();
+
+        if (forecastRepository.existsByRegionCodeAndIssuedAtUtc(regionCode, issuedAtUtc)) {
+            return forecastRepository.findByRegionCodeOrderByIssuedAtUtcDesc(regionCode).stream()
+                .filter(r -> issuedAtUtc.equals(r.getIssuedAtUtc()))
+                .findFirst()
+                .map(r -> toForecastResponse(r, feedbackRepository.findByForecastIdIn(List.of(r.getId()))))
+                .orElseThrow(() -> new IllegalArgumentException("이미 등록된 예보입니다."));
+        }
+
         ForecastRecordEntity entity = new ForecastRecordEntity();
-        entity.setRegionCode(req.regionCode().trim());
+        entity.setRegionCode(regionCode);
         entity.setRegionName(req.regionName().trim());
         entity.setGridNx(req.gridNx());
         entity.setGridNy(req.gridNy());
         entity.setForecastSummary(req.forecastSummary().trim());
         entity.setForecastDetail(req.forecastDetail());
-        entity.setIssuedAtUtc(req.issuedAtUtc() != null ? req.issuedAtUtc() : Instant.now());
+        entity.setIssuedAtUtc(issuedAtUtc);
         entity.setTargetWindowStartUtc(req.targetWindowStartUtc());
         entity.setTargetWindowEndUtc(req.targetWindowEndUtc());
 

@@ -24,7 +24,7 @@ spring:
 
   mail:
     host: ${SMTP_HOST:smtp.gmail.com}
-    port: ${SMTP_PORT:587}
+    port: 587
     username: ${SMTP_USER:}
     password: ${SMTP_PASS:}
     properties:
@@ -33,6 +33,8 @@ spring:
           auth: true
           starttls:
             enable: true
+          ssl:
+            enable: false
 
   task:
     scheduling:
@@ -41,7 +43,7 @@ spring:
 
 weatherlab:
   kma:
-    base-url: https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst
+    base-url: ${KMA_BASE_URL:https://apihub.kma.go.kr/api/typ02/openApi/VilageFcstInfoService_2.0/getVilageFcst}
     service-key: ${KMA_SERVICE_KEY:}
     enabled: ${KMA_INGEST_ENABLED:true}
     cron: "0 15 * * * *"

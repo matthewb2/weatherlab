@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 @ConfigurationProperties(prefix = "weatherlab.kma")
 public class KmaForecastProperties {
 
-    private String baseUrl = "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst";
+    private String baseUrl = "https://apihub.kma.go.kr/api/typ02/openApi/VilageFcstInfoService_2.0/getVilageFcst";
     private String serviceKey = "";
     private boolean enabled = true;
     private String cron = "0 15 * * * *";

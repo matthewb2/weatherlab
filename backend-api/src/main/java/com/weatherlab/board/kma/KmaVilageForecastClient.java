@@ -25,14 +25,89 @@ public class KmaVilageForecastClient {
         String detail
     ) {}
 
+    public record HourlyItem(
+        String fcstDate,
+        String fcstTime,
+        String tmp,
+        String sky,
+        String pty,
+        String pop,
+        String wsd
+    ) {}
+
+    public List<HourlyItem> fetchHourly(String baseDate, String baseTime, int nx, int ny) {
+        if (props.getServiceKey() == null || props.getServiceKey().isBlank()) {
+            throw new IllegalStateException("KMA_SERVICE_KEY 환경변수가 설정되지 않았습니다.");
+        }
+
+        String baseUrl = props.getBaseUrl() == null ? "" : props.getBaseUrl().trim();
+        String keyParam = baseUrl.contains("apihub.kma.go.kr") ? "authKey" : "serviceKey";
+
+        String uriStr = String.format(
+            "%s?%s=%s&numOfRows=1000&pageNo=1&dataType=JSON&base_date=%s&base_time=%s&nx=%d&ny=%d",
+            baseUrl,
+            keyParam,
+            props.getServiceKey().trim(),
+            baseDate,
+            baseTime,
+            nx,
+            ny
+        );
+
+        KmaApiResponse body = restClient.get()
+            .uri(URI.create(uriStr))
+            .retrieve()
+            .body(KmaApiResponse.class);
+
+        if (body == null || body.response() == null || body.response().header() == null) {
+            throw new IllegalStateException("기상청 API 응답 구조가 올바르지 않습니다.");
+        }
+        String resultCode = body.response().header().resultCode();
+        if (!"00".equals(resultCode)) {
+            throw new IllegalStateException("기상청 API 오류 code=" + resultCode + ", msg=" + body.response().header().resultMsg());
+        }
+
+        List<FcstItem> items = (body.response().body() != null && body.response().body().items() != null)
+            ? body.response().body().items().item()
+            : List.of();
+
+        Map<String, Map<String, String>> bySlot = new java.util.LinkedHashMap<>();
+        for (FcstItem item : items) {
+            String slot = item.fcstDate() + item.fcstTime();
+            bySlot.computeIfAbsent(slot, k -> new java.util.HashMap<>()).put(item.category(), item.fcstValue());
+        }
+
+        return bySlot.entrySet().stream()
+            .sorted(Map.Entry.comparingByKey())
+            .map(e -> {
+                String key = e.getKey();
+                Map<String, String> m = e.getValue();
+                String fcstDate = key.substring(0, 8);
+                String fcstTime = key.substring(8);
+                return new HourlyItem(
+                    fcstDate, fcstTime,
+                    m.getOrDefault("TMP", m.getOrDefault("T1H", "-")),
+                    m.getOrDefault("SKY", ""),
+                    m.getOrDefault("PTY", "0"),
+                    m.getOrDefault("POP", "0"),
+                    m.getOrDefault("WSD", "")
+                );
+            })
+            .toList();
+    }
+
     public ParsedForecast fetchSummary(String baseDate, String baseTime, int nx, int ny) {
         if (props.getServiceKey() == null || props.getServiceKey().isBlank()) {
             throw new IllegalStateException("KMA_SERVICE_KEY 환경변수가 설정되지 않았습니다.");
         }
 
+        String baseUrl = props.getBaseUrl() == null ? "" : props.getBaseUrl().trim();
+        String keyParam = baseUrl.contains("apihub.kma.go.kr") ? "authKey" : "serviceKey";
+
         String uriStr = String.format(
-            "%s?serviceKey=%s&numOfRows=120&pageNo=1&dataType=JSON&base_date=%s&base_time=%s&nx=%d&ny=%d",
-            props.getBaseUrl(),
+            "%s?%s=%s&numOfRows=120&pageNo=1&dataType=JSON&base_date=%s&base_time=%s&nx=%d&ny=%d",
+            baseUrl,
+            keyParam,
             props.getServiceKey().trim(),
             baseDate,
             baseTime,
@@ -92,14 +167,14 @@ public class KmaVilageForecastClient {
         return new ParsedForecast(summary, detail);
     }
 
-    private String mapSky(String code) {
+    public String mapSky(String code) {
         if ("1".equals(code)) return "맑음";
         if ("3".equals(code)) return "구름많음";
         if ("4".equals(code)) return "흐림";
         return "하늘정보없음";
     }
 
-    private String mapPty(String code) {
+    public String mapPty(String code) {
         if (code == null || "0".equals(code)) return "강수 없음";
         return switch (code) {
             case "1" -> "비 예보";
